@@ -102,3 +102,6 @@ class Board:
     def is_full(self):
         """Checks if the board is completely filled (Draw)."""
         return len(self.available_pieces) == 0
+
+    def get_empty_cells(self):
+        return [(i,j) for i in range(4) for j in range(4) if self.grid[i][j] is None]
