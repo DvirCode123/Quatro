@@ -10,9 +10,9 @@ DRAW = -1
 
 # Reinforcement Learning parameters
 WIN_REWARD = 1.0    # Reward when the agent wins
-DRAW_REWARD = 0     # Neutral reward for a draw
+DRAW_REWARD = 0    # Neutral reward for a draw
 LOSS_REWARD = -1.0  # Penalty when the agent loses
-GAMMA = 0.9         # Discount factor: gives more weight to moves closer to the end
+GAMMA = 0.98         # Discount factor: gives more weight to moves closer to the end
 
 class Tournament:
     """
@@ -102,7 +102,7 @@ class Tournament:
             self.stats[winner] += 1
 
             # Update state-value dictionary using the game history
-            self.update_games_dict(game.history, winner)
+            self.update_games_dict(history, winner)
 
             # Progress logging every 10,000 games
             if (i + 1) % 10000 == 0:
