@@ -13,6 +13,6 @@ Timestamp,Experiment_Name,Gamma,Win_Reward,Loss_Reward,Epsilon,Win_Rate(%),Notes
 2026-03-14 15:16:52,Smart(0.3) vs Random,0.9,1.0,0,0.2,54.30%,
 2026-03-14 15:17:32,Smart(0.3) vs Random,0.95,1.0,-1,0,56.10%,
 2026-03-14 15:17:42,Smart(0.3) vs Random,0.95,1.0,-1,0,54.80%,
-2026-03-14 15:23:42,Smart(1.0) vs Random,0.95,1.0,-1,0,98.20%,
+2026-03-14 15:23:42,Smart(1.0) vs Random,0.95,1.0,-1,0,98.20%,Add check for victory and lost in addition to the dict
 2026-03-14 15:24:23,Smart(1.0) vs Random,0.98,1.0,-1,0,97.80%,
 2026-03-14 15:32:05,Smart(1.0) vs Smart(1.0),0.98,1.0,-1,0,100.00%,
