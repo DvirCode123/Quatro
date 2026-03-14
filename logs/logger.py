@@ -15,7 +15,7 @@ def log_experiment(experiment_name, gamma, reward_win, reward_loss, epsilon, win
         notes (str, optional): Additional context or observations about the run.
     """
 
-    log_file = "experiments_log.csv"
+    log_file = "logs/experiments_log.csv"
     file_exists = os.path.isfile(log_file)
 
     timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
