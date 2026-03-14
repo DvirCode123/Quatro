@@ -1,5 +1,5 @@
-import Board
-import Piece
+from game.Board import Board
+from game.Piece import Piece
 
 class Player:
     def __init__(self):
