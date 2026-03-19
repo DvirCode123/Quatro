@@ -14,6 +14,14 @@ class SmartPlayer(Player):
         self.opponent = 1 - player
 
     def evaluate_move(self, board, x, y, piece):
+        """
+        Evaluate a move on the board and return its score on the dict
+        :param board: the original board
+        :param x: the x coordinate of the piece
+        :param y: the y coordinate of the piece
+        :param piece: the piece
+        :return: the score of the move
+        """
         board.grid[x][y] = piece
         key = self.state_to_string(board.grid)
         score = self.game_dict.get(key, [0.0, 0])[0]
@@ -21,9 +29,15 @@ class SmartPlayer(Player):
         return score
 
     def select_piece(self, board):
+        """
+        Select a piece which optimaze the move (make the second player get the min value with this piece)
+        :param board: the original board
+        :return: the piece
+        """
         available = list(board.available_pieces)
         empty_cells = board.get_empty_cells()
 
+        # Add "brain"
         safe_pieces = []
         for piece in available:
             can_opponent_win = False
@@ -39,12 +53,15 @@ class SmartPlayer(Player):
 
         choices = safe_pieces if safe_pieces else available
 
+        # Start with random piece
         best_piece = random.choice(choices)
         best_score_for_me = float('inf')
 
+        # Go through all the pieces and choose the best for me (which is the worst for the second player)
         for piece in choices:
             best_score_for_opponent = -float('inf')
 
+            # Simulate the second player
             for (x,y) in empty_cells:
                 score = self.evaluate_move(board, x, y, piece)
                 opponent_adjusted = score * PLAYER_MODIFIERS[self.opponent]
@@ -59,8 +76,15 @@ class SmartPlayer(Player):
         return best_piece
 
     def select_position(self, board, piece):
+        """
+        select the best position on the board
+        :param board: the original board
+        :param piece: the piece which the second player choose for me
+        :return: the coordinates of the best position
+        """
         empty_cells = board.get_empty_cells()
 
+        # Add "brain"
         for (x, y) in empty_cells:
             board.grid[x][y] = piece
             if board.check_winner():
@@ -68,9 +92,11 @@ class SmartPlayer(Player):
                 return (x, y)
             board.grid[x][y] = None
 
+        # Start with random place
         best_move = random.choice(empty_cells)
         best_score = -float('inf')
 
+        # Go through all the empty cells and check which one is the best for me
         for (x,y) in empty_cells:
             score = self.evaluate_move(board, x, y, piece)
             adjusted_score = score * PLAYER_MODIFIERS[self.player]
@@ -82,6 +108,11 @@ class SmartPlayer(Player):
         return best_move
 
     def state_to_string(self, grid):
+        """
+        Covert the board to string for checking in the dict
+        :param grid: the original board
+        :return: the string presentation of the board
+        """
         flat = []
         for row in grid:
             for cell in row:
