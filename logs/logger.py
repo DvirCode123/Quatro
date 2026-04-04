@@ -2,7 +2,7 @@ import csv
 import os
 from datetime import datetime
 
-def log_experiment(experiment_name, gamma, reward_win, reward_loss, epsilon, win_rate, notes=""):
+def log_experiment(experiment_name, gamma, reward_win, reward_loss, P, win_rate, notes=""):
     """
     Logs the hyperparameters and results of a  learning experiment to a CSV file.
     Args:
@@ -10,7 +10,7 @@ def log_experiment(experiment_name, gamma, reward_win, reward_loss, epsilon, win
         gamma (float): The discount factor used for backpropagation.
         reward_win (float): The reward value assigned for a winning state.
         reward_loss (float): The penalty value assigned for a losing state.
-        epsilon (float): The exploration rate (if applicable) used during training.
+        p (float): The exploration rate (if applicable) used during training.
         win_rate (float): The final win percentage achieved by the agent.
         notes (str, optional): Additional context or observations about the run.
     """
@@ -27,7 +27,7 @@ def log_experiment(experiment_name, gamma, reward_win, reward_loss, epsilon, win
             if not file_exists:
                 writer.writerow([
                     "Timestamp", "Experiment_Name", "Gamma", "Win_Reward",
-                    "Loss_Reward", "Epsilon", "Win_Rate(%)", "Notes"
+                    "Loss_Reward", "P", "Win_Rate(%)", "Notes"
                 ])
 
             writer.writerow([
@@ -36,7 +36,7 @@ def log_experiment(experiment_name, gamma, reward_win, reward_loss, epsilon, win
                 gamma,
                 reward_win,
                 reward_loss,
-                epsilon,
+                P,
                 f"{win_rate:.2f}%",
                 notes
             ])

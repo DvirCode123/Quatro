@@ -37,21 +37,7 @@ class SmartPlayer(Player):
         available = list(board.available_pieces)
         empty_cells = board.get_empty_cells()
 
-        # Add "brain"
-        safe_pieces = []
-        for piece in available:
-            can_opponent_win = False
-            for (x, y) in empty_cells:
-                board.grid[x][y] = piece
-                if board.check_winner():
-                    can_opponent_win = True
-                board.grid[x][y] = None
-                if can_opponent_win: break
-
-            if not can_opponent_win:
-                safe_pieces.append(piece)
-
-        choices = safe_pieces if safe_pieces else available
+        choices = available
 
         # Start with random piece
         best_piece = random.choice(choices)
@@ -83,14 +69,6 @@ class SmartPlayer(Player):
         :return: the coordinates of the best position
         """
         empty_cells = board.get_empty_cells()
-
-        # Add "brain"
-        for (x, y) in empty_cells:
-            board.grid[x][y] = piece
-            if board.check_winner():
-                board.grid[x][y] = None
-                return (x, y)
-            board.grid[x][y] = None
 
         # Start with random place
         best_move = random.choice(empty_cells)
