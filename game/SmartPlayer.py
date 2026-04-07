@@ -23,7 +23,24 @@ class SmartPlayer(Player):
         :return: the score of the move
         """
         board.grid[x][y] = piece
-        key = self.state_to_string(board.grid)
+        board_key = self.state_to_string(board.grid)
+        key = (self.player,) + board_key
+        score = self.game_dict.get(key, [0.0, 0])[0]
+        board.grid[x][y] = None
+        return score
+
+    def evaluate_opponent_move(self, board, x, y, piece):
+        """
+        Evaluate a move of the opponent on the board and return its score on the dict
+        :param board: the original board
+        :param x: the x coordinate of the piece
+        :param y: the y coordinate of the piece
+        :param piece: the piece
+        :return: the score of the move
+        """
+        board.grid[x][y] = piece
+        board_key = self.state_to_string(board.grid)
+        key = (self.opponent,) + board_key
         score = self.game_dict.get(key, [0.0, 0])[0]
         board.grid[x][y] = None
         return score
@@ -49,8 +66,8 @@ class SmartPlayer(Player):
 
             # Simulate the second player
             for (x,y) in empty_cells:
-                score = self.evaluate_move(board, x, y, piece)
-                opponent_adjusted = score * PLAYER_MODIFIERS[self.opponent]
+                score = self.evaluate_opponent_move(board, x, y, piece)
+                opponent_adjusted = score
 
                 if opponent_adjusted > best_score_for_opponent:
                     best_score_for_opponent = opponent_adjusted

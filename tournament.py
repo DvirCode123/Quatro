@@ -67,19 +67,22 @@ class Tournament:
             base_reward = DRAW_REWARD
 
         current_reward = base_reward
+        current_turn = winner if winner != DRAW else 0
 
         # Backpropagate through the game history (most recent state first)
         for state in reversed(history):
             state_str = self.state_to_string(state)
+            state_with_turn = (current_turn,) + state_str
 
-            if state_str not in self.games_dict:
-                self.games_dict[state_str] = [0.0, 0]
+            if state_with_turn not in self.games_dict:
+                self.games_dict[state_with_turn] = [0.0, 0]
 
-            self.games_dict[state_str][0] += current_reward
-            self.games_dict[state_str][1] += 1
+            self.games_dict[state_with_turn][0] += current_reward
+            self.games_dict[state_with_turn][1] += 1
 
             # Apply discount factor (Gamma) for earlier states
-            current_reward *= GAMMA
+            current_reward *= -GAMMA
+            current_turn = (1 - current_turn) % 2
 
     def play_games(self, count):
         """
@@ -124,7 +127,7 @@ class Tournament:
             writer = csv.writer(f)
 
             # Create CSV headers (cell_0 to cell_15, average score, and visit count)
-            headers = [f"cell_{i}" for i in range(16)] + ["avg_score", "count"]
+            headers = ["perspective"] + [f"cell_{i}" for i in range(16)] + ["avg_score", "count"]
             writer.writerow(headers)
 
             for state_tuple, (total_score, count) in self.games_dict.items():

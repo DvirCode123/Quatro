@@ -11,25 +11,22 @@ DRAW = -1
 
 def load_games(path):
     game_dict = {}
-
     print(f"Loading data from {path}...")
     try:
         with open(path, 'r', encoding='utf-8') as f:
             reader = csv.reader(f)
             next(reader)
-
             for row in reader:
-                state_tuple = tuple(int(cell) for cell in row[:16])
-
-                avg_score = float(row[16])
-                count = int(row[17])
-
+                perspective = int(row[0])
+                board_tuple = tuple(int(cell) for cell in row[1:17])
+                state_tuple = (perspective,) + board_tuple
+                avg_score = float(row[17])
+                count = int(row[18])
                 game_dict[state_tuple] = [avg_score, count]
 
         print(f"Loaded {len(game_dict)} unique states successfully.")
     except FileNotFoundError:
         print(f"Error: {path} not found. Please run the random tournament first.")
-
     return game_dict
 
 class SmartTournament:
