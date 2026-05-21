@@ -1,0 +1,63 @@
+.home-screen {
+    min-height: 100vh;
+    background:
+            radial-gradient(circle at top, #1e3a8a, #0f172a);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+.home-screen p {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: #cbd5e1;
+    margin-top: 10px;
+    margin-bottom: 40px;
+}
+
+.logo {
+    width: 450px;
+}
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 320px;
+}
+
+.login-form input {
+    padding: 16px;
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    outline: none;
+    background: rgba(255,255,255,0.1);
+    color: white;
+    backdrop-filter: blur(10px);
+}
+
+.login-form input::placeholder {
+    color: #cbd5e1;
+}
+
+.login-form button {
+    padding: 16px;
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    background: #2563eb;
+    color: white;
+    transition: 0.2s;
+}
+
+.login-form button:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+}

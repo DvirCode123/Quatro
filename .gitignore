@@ -1,0 +1,23 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/frontend/quarto-web/node_modules
+/frontend/quarto-web/.pnp
+/frontend/quarto-web/.pnp.js
+
+# testing
+/frontend/quarto-web/coverage
+
+# production
+/frontend/quarto-web/build
+
+# misc
+/frontend/quarto-web/.DS_Store
+/frontend/quarto-web/.env.local
+/frontend/quarto-web/.env.development.local
+/frontend/quarto-web/.env.test.local
+/frontend/quarto-web/.env.production.local
+
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
