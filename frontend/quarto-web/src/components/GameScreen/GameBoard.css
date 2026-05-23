@@ -26,6 +26,11 @@
     cursor: pointer;
     display: flex;
     align-items: center;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
     justify-content: center;
 }
 
@@ -37,7 +42,21 @@
     background: #1e293b;
 }
 
-.board-cell:hover {
+.board-cell.clickable:hover {
     transform: scale(1.05);
     filter: brightness(1.15);
+}
+
+.board-cell {
+
+    cursor: default;
+}
+
+.board-cell.clickable {
+
+    cursor: pointer;
+}
+
+.board-and-piece-area {
+    position: relative;
 }

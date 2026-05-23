@@ -7,6 +7,7 @@ import GameBoard from './GameBoard';
 import PlayerCard from './PlayerCard';
 import AvailablePiecesCarousel from './AvailablePiecesCarousel';
 import Piece from './Piece';
+import Toast from "../Toast/Toast";
 
 import { buildPieces, buildPiece } from '../../utils/pieceUtils';
 import { GAME_PHASES, GAME_STATUS } from "../../utils/gameConstants";
@@ -36,28 +37,44 @@ const GameScreen = ({ playerName }) => {
 
     return (
         <div className="game-screen">
-            <img src={logo} alt="logo" className="top-logo" />
-
-            <div className="instruction-banner">
-                <h3>{instructionText}</h3>
-                {error && <p className="error-text">{error}</p>}
-                {loading && <p className="loading-text">Thinking...</p>}
+            <div className="top-bar">
+                <img src={logo} alt="logo" className="top-logo" />
             </div>
 
+            {loading && (
+                <div className="board-loading-overlay">
+                    <div className="thinking-spinner"></div>
+                    <p>AI Thinking...</p>
+                </div>
+            )}
+
+            <Toast
+                text={loading ? "AI is thinking..." : error || instructionText}
+                type={
+                    error
+                        ? "error"
+                        : gameState.status === GAME_STATUS.ONGOING
+                            ? "info"
+                            : "success"
+                }
+            />
+
             <div className="middle-layout">
+
+                <PlayerCard
+                    type="robot"
+                    name="Quarto AI"
+                    active={gameState.current_turn === "ai"}
+                />
+
                 <div className="board-and-piece-area">
-                    {gameState.piece_to_place !== null && gameState.piece_to_place !== undefined && (
-                        <div className="holding-piece">
-                            <p>Piece in Hand:</p>
-                            <Piece piece={buildPiece(gameState.piece_to_place)} />
-                        </div>
-                    )}
 
                     <GameBoard
                         grid={gameState.grid}
                         onCellClick={handleCellClick}
                         isPlacePhase={gameState.phase === GAME_PHASES.PLACE}
                     />
+
                 </div>
 
                 <PlayerCard
@@ -65,7 +82,20 @@ const GameScreen = ({ playerName }) => {
                     name={playerName}
                     active={gameState.current_turn === "human"}
                 />
+
             </div>
+
+            {gameState.piece_to_place !== null && (
+                <div className="current-piece-panel">
+
+                    <p>Piece To Place</p>
+
+                    <Piece
+                        piece={buildPiece(gameState.piece_to_place)}
+                    />
+
+                </div>
+            )}
 
             <AvailablePiecesCarousel
                 pieces={pieces}

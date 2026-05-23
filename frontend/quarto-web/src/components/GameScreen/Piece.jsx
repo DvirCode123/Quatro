@@ -6,7 +6,7 @@ const Piece = ({ piece, onClick, isSelectable }) => {
 
     return (
         <div
-            className={`piece-container ${isSelectable ? 'selectable' : ''}`}
+            className={`piece-container ${isSelectable ? 'selectable' : 'disabled'}`}
             onClick={() => onClick && onClick(id)}
         >
             <div className={`piece ${tall ? 'tall' : 'short'} ${dark ? 'dark-piece' : 'light-piece'} ${square ? 'square' : 'circle'}`}>

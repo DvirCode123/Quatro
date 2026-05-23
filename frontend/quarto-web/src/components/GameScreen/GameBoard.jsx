@@ -6,7 +6,7 @@ import { buildPiece } from '../../utils/pieceUtils';
 const GameBoard = ({ grid, onCellClick, isPlacePhase }) => {
     return (
         <div className="board-wrapper">
-            <div className={`game-board ${isPlacePhase ? 'active-board' : ''}`}>
+            <div className={`game-board ${isPlacePhase ? 'clickable' : ''}`}>
                 {grid.map((row, rowIndex) => (
                     row.map((cellValue, colIndex) => {
                         const isLight = (rowIndex + colIndex) % 2 === 0;
