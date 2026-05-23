@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import './App.css';
 
 import HomeScreen from './components/HomeScreen/HomeScreen';
+import GameScreen from './components/GameScreen/GameScreen';
 
 function App() {
   const [playerName, setPlayerName] = useState("");
@@ -17,13 +18,7 @@ function App() {
         {!gameStarted ? (
             <HomeScreen onStart={handleStartGame} />
         ) : (
-            <div className="game-screen">
-              <h1>Welcome, {playerName} 👋</h1>
-              <p>The Quarto battle begins.</p>
-
-              <div className="game-placeholder">
-              </div>
-            </div>
+            <GameScreen playerName={playerName} />
         )}
       </div>
   );
