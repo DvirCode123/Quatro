@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
 import './AvailablePiecesCarousel.css';
 import 'bootstrap-icons/font/bootstrap-icons.css';
+
 import Piece from './Piece';
 
-const AvailablePiecesCarousel = ({ pieces }) => {
+const AvailablePiecesCarousel = ({ pieces, onPieceSelect, isSelectPhase }) => {
     const [startIndex, setStartIndex] = useState(0);
-
     const visiblePieces = pieces.slice(startIndex, startIndex + 6);
 
     const moveLeft = () => {
@@ -21,7 +21,7 @@ const AvailablePiecesCarousel = ({ pieces }) => {
     };
 
     return (
-        <div className="carousel-wrapper">
+        <div className={`carousel-wrapper ${isSelectPhase ? 'active-carousel' : ''}`}>
             <div className="carousel-top">
 
                 <h2>Available Pieces</h2>
@@ -43,6 +43,8 @@ const AvailablePiecesCarousel = ({ pieces }) => {
                         <Piece
                             key={piece.id}
                             piece={piece}
+                            onClick={onPieceSelect}
+                            isSelectable={isSelectPhase}
                         />
                     ))}
 

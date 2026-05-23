@@ -1,33 +1,17 @@
 import React from 'react';
 import './Piece.css';
 
-const Piece = ({ piece }) => {
-
-    const {
-        tall,
-        dark,
-        square,
-        hollow
-    } = piece;
+const Piece = ({ piece, onClick, isSelectable }) => {
+    const { id, tall, dark, square, hollow } = piece;
 
     return (
-        <div className="piece-container">
-
-            <div
-                className={`
-                    piece
-                    ${tall ? 'tall' : 'short'}
-                    ${dark ? 'dark-piece' : 'light-piece'}
-                    ${square ? 'square' : 'circle'}
-                `}
-            >
-
-                {hollow && (
-                    <div className="piece-hole"></div>
-                )}
-
+        <div
+            className={`piece-container ${isSelectable ? 'selectable' : ''}`}
+            onClick={() => onClick && onClick(id)}
+        >
+            <div className={`piece ${tall ? 'tall' : 'short'} ${dark ? 'dark-piece' : 'light-piece'} ${square ? 'square' : 'circle'}`}>
+                {hollow && <div className="piece-hole"></div>}
             </div>
-
         </div>
     );
 };
