@@ -1,0 +1,43 @@
+.board-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.game-board {
+    width: 350px;
+    height: 350px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    transform: rotate(45deg);
+    background: #111827;
+    padding: 12px;
+    border-radius: 30px;
+    border: 3px solid #374151;
+    box-shadow:
+            0 0 40px rgba(0,0,0,0.5);
+}
+
+.board-cell {
+    background: #1f2937;
+    border-radius: 12px;
+    transition: 0.2s;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.board-cell.light {
+    background: #334155;
+}
+
+.board-cell.dark {
+    background: #1e293b;
+}
+
+.board-cell:hover {
+    transform: scale(1.05);
+    filter: brightness(1.15);
+}
