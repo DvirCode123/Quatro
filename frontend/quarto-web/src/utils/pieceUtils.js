@@ -1,10 +1,10 @@
 export function buildPiece(pieceId) {
     return {
         id: pieceId,
-        tall: (pieceId & 1) !== 0,
-        dark: (pieceId & 2) !== 0,
-        square: (pieceId & 4) !== 0,
-        hollow: (pieceId & 8) !== 0,
+        dark: ((pieceId >> 3) & 1) !== 0,
+        tall: ((pieceId >> 2) & 1) !== 0,
+        square: ((pieceId >> 1) & 1) !== 0,
+        hollow: (pieceId & 1) !== 0,
     };
 }
 

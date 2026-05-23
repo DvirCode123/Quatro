@@ -135,6 +135,10 @@ async def player_place(request: HumanPlaceRequest):
 
 @app.post("/api/ai/play-turn")
 async def ai_play_turn(request: HumanSelectRequest):
+    print("--- AI RECEIVED BOARD FROM REACT ---")
+    for row in request.grid:
+        print(row)
+    print(f"Human gave AI piece ID: {request.chosen_piece_id}")
     board = restore_board(request.grid)
 
     ai_x, ai_y = ai_player.select_position(board, request.chosen_piece_id)

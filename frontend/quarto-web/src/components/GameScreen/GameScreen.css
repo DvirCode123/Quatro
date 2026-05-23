@@ -11,7 +11,7 @@
 
 .top-logo {
     width: clamp(180px, 18vw, 260px);
-    margin-bottom: 60px;
+    margin-bottom: 0px;
 }
 
 .middle-layout {
@@ -21,4 +21,88 @@
     align-items: center;
     gap: 120px;
     margin-bottom: 55px;
+}
+
+.board-wrapper {
+
+    position: relative;
+}
+
+.board-loading-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15,23,42,0.72);
+    backdrop-filter: blur(8px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    z-index: 9999;
+}
+
+.thinking-spinner {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 4px solid rgba(255,255,255,0.15);
+    border-top-color: #60a5fa;
+    animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.board-cell.clickable {
+    box-shadow:
+            inset 0 0 0 2px rgba(96,165,250,0.22);
+}
+
+.board-cell.clickable:hover {
+    box-shadow:
+            inset 0 0 0 2px rgba(96,165,250,0.75),
+            0 0 18px rgba(96,165,250,0.4);
+}
+
+.current-piece-panel {
+    margin-bottom: 68px;
+    width: 180px;
+    padding: 18px;
+    border-radius: 22px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.08);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    box-shadow:
+            0 8px 24px rgba(0,0,0,0.3);
+}
+
+.current-piece-panel p {
+    font-size: 0.9rem;
+    color: #cbd5e1;
+    letter-spacing: 0.5px;
+}
+
+.current-piece-panel .piece-container {
+    background: rgba(96,165,250,0.12);
+    box-shadow:
+            0 0 20px rgba(96,165,250,0.18);
+}
+
+.piece-placeholder {
+    width: 64px;
+    height: 64px;
+    border: 2px dashed rgba(255, 255, 255, 0.2);
+    border-radius: 14px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: rgba(255, 255, 255, 0.3);
+    font-size: 1.5rem;
+    background: rgba(0, 0, 0, 0.2);
 }
